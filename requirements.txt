@@ -1,0 +1,3 @@
+google-genai
+pypdfium2
+python-dotenv
