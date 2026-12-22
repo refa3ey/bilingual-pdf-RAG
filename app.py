@@ -1,3 +1,4 @@
+import os
 import re
 import uuid
 from pathlib import Path
@@ -8,10 +9,11 @@ import pypdfium2 as pdfium
 from google.genai import errors
 
 from answerer import answer
+from sample import load_sample
 from vector_store import add_pdf, collection, open_collection
 
 MAX_PAGES = 60  # keeps the demo inside Gemini's free limit
-SAMPLE = "sample"  # the pyramid PDFs that are already in the chroma_db folder
+SAMPLE = "sample"  # the pyramid PDFs that come with the app
 memory = chromadb.EphemeralClient()  # uploads: the search data lives in memory
 BUSY = "Gemini's free limit was reached. Wait a minute, then ask again."
 
@@ -61,8 +63,9 @@ Sample text: Wikipedia, CC BY-SA.</div>
 """
 
 
-def read_files(paths, progress=gr.Progress()):
+def read_files(paths, old_name, progress=gr.Progress()):
     """Runs when the user uploads PDFs. Each upload gets its own private collection."""
+    forget(old_name)
     if not paths:
         return None, "PDF files with text you can select, up to 60 pages each."
     name = f"upload-{uuid.uuid4().hex}"
@@ -89,6 +92,12 @@ def read_files(paths, progress=gr.Progress()):
     if target.count() == 0:
         return None, "\n\n".join(lines)
     return name, "\n\n".join(lines)
+
+
+def forget(name):
+    """Delete a visitor's search data when they leave."""
+    if name and name != SAMPLE:
+        memory.delete_collection(name)
 
 
 def highlight_pages(text):
@@ -122,8 +131,12 @@ def reply(question, history, name):
     yield "", history + [{"role": "assistant", "content": text}], passages
 
 
-with gr.Blocks(title="Safha: ask your PDF") as app:
-    source = gr.State(None)  # which collection this visitor is asking
+load_sample()
+
+# delete_cache removes uploaded files after an hour
+with gr.Blocks(title="Safha: ask your PDF", delete_cache=(3600, 3600)) as app:
+    # which collection this visitor is asking
+    source = gr.State(None, delete_callback=forget)
     gr.HTML(TOP)
 
     gr.Markdown("Try it now with a sample about the Great Pyramid", elem_id="try-title")
@@ -152,7 +165,7 @@ with gr.Blocks(title="Safha: ask your PDF") as app:
                 passages = gr.Markdown(elem_id="passages")
     gr.HTML(BOTTOM)
 
-    files.change(read_files, files, [source, status])
+    files.change(read_files, [files, source], [source, status])
     question.submit(reply, [question, chat, source], [question, chat, passages])
     for button in buttons:
         button.click(
@@ -161,4 +174,11 @@ with gr.Blocks(title="Safha: ask your PDF") as app:
 
 
 if __name__ == "__main__":
-    app.launch(inbrowser=True, css_paths="style.css")
+    port = os.environ.get("PORT")  # set by Render when the app is online
+    app.launch(
+        css_paths="style.css",
+        max_file_size="20mb",
+        inbrowser=port is None,
+        server_name="0.0.0.0" if port else "127.0.0.1",
+        server_port=int(port) if port else None,
+    )
