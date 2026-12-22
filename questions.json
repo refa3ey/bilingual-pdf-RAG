@@ -1,0 +1,35 @@
+[
+  {"kind": "normal", "question": "How tall was the Great Pyramid originally?", "pages": [1, 8], "expect": [["146.6", "146.7"]]},
+  {"kind": "normal", "question": "What is the primary evidence that links the construction of the Great Pyramid to Khufu?", "pages": [2, 3, 16], "expect": [["khufu"], ["graffiti", "inscription", "paint", "gang", "hieroglyph"]]},
+  {"kind": "normal", "question": "Describe the final intended appearance and slope of the Great Pyramid's exterior.", "pages": [1, 9], "expect": [["limestone"], ["51°", "51 degrees", "51.8", "seked"]]},
+  {"kind": "normal", "question": "How many blocks were used to build the Great Pyramid?", "pages": [1, 7], "expect": [["2.3 million"]]},
+  {"kind": "normal", "question": "Where did the granite come from?", "pages": [1, 7], "expect": [["aswan"]]},
+  {"kind": "normal", "question": "Who is credited with discovering the lowest relieving chamber?", "pages": [16], "expect": [["davison"]]},
+  {"kind": "normal", "question": "How many pieces of wood were inside the first boat pit?", "pages": [17], "expect": [["1224"]]},
+  {"kind": "normal", "question": "How many labourers worked on the pyramid according to Herodotus?", "pages": [4], "expect": [["100000"]]},
+  {"kind": "normal", "question": "What did scientists discover above the Grand Gallery in 2017?", "pages": [14], "expect": [["void", "cavity"]]},
+  {"kind": "normal", "question": "How do tourists enter the Great Pyramid today?", "pages": [10, 11], "expect": [["robber"]]},
+  {"kind": "normal", "question": "How long is the Grand Gallery?", "pages": [13], "expect": [["46.68"]]},
+  {"kind": "normal", "question": "Who made the first precise measurements of the pyramid?", "pages": [8], "expect": [["petrie"]]},
+
+  {"kind": "typos", "question": "how tal was the graet piramid orignaly", "pages": [1, 8], "expect": [["146.6", "146.7"]]},
+  {"kind": "typos", "question": "how mny bloks were usd to bild the great pyramide", "pages": [1, 7], "expect": [["2.3 million"]]},
+  {"kind": "typos", "question": "were did the granit come frm", "pages": [1, 7], "expect": [["aswan"]]},
+  {"kind": "typos", "question": "how meny laborers workd on the piramid acording to herodotos", "pages": [4], "expect": [["100000"]]},
+  {"kind": "typos", "question": "how do turists entr the great pyrmid tody", "pages": [10, 11], "expect": [["robber"]]},
+  {"kind": "typos", "question": "who mad the frist precise mesurments of the pyramid", "pages": [8], "expect": [["petrie"]]},
+
+  {"kind": "arabic", "question": "كم كان ارتفاع الهرم الأكبر في الأصل؟", "pages": [1, 8], "expect": [["146.6", "146.7"]]},
+  {"kind": "arabic", "question": "كم عدد الأحجار المستخدمة في بناء الهرم الأكبر؟", "pages": [1, 7], "expect": [["2.3"]]},
+  {"kind": "arabic", "question": "من أين جاء حجر الجرانيت؟", "pages": [1, 7], "expect": [["أسوان", "اسوان", "aswan"]]},
+  {"kind": "arabic", "question": "كم قطعة خشب وجدت في حفرة المركب الأولى؟", "pages": [17], "expect": [["1224"]]},
+  {"kind": "arabic", "question": "كم عدد العمال الذين بنوا الهرم حسب هيرودوت؟", "pages": [4], "expect": [["100000", "100 ألف", "مائة ألف", "مئة ألف"]]},
+  {"kind": "arabic", "question": "ما هو طول البهو الكبير داخل الهرم؟", "pages": [13], "expect": [["46.68"]]},
+
+  {"kind": "not in pdf", "question": "Who won the World Cup in 2022?"},
+  {"kind": "not in pdf", "question": "How much is a ticket to enter the Great Pyramid?"},
+  {"kind": "not in pdf", "question": "How many tourists visit the pyramid every year?"},
+  {"kind": "not in pdf", "question": "How tall is the Eiffel Tower?"},
+  {"kind": "not in pdf", "question": "What is the height of the Pyramid of Khafre?"},
+  {"kind": "not in pdf", "question": "Who broke the nose of the Sphinx?"}
+]

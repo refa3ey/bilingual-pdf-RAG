@@ -1,0 +1,422 @@
+[
+  {
+    "kind": "normal",
+    "question": "How tall was the Great Pyramid originally?",
+    "answer": "The Great Pyramid was originally 146.6 metres (481 feet) or 280 royal cubits tall (english.pdf, page 1, page 8).",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.8",
+      "english.pdf p.1",
+      "english.pdf p.10"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "What is the primary evidence that links the construction of the Great Pyramid to Khufu?",
+    "answer": "The primary evidence linking the construction of the Great Pyramid to Khufu includes:\n\n* The words of classical antiquity authors, most notably Herodotus and Diodorus Siculus (english.pdf, page 2).\n* Work-gang graffiti found in the previously inaccessible relieving chambers above the King's Chamber, where workers marked blocks with the names of their gangs, including the pharaoh's name (english.pdf, page 2).\n* Graffiti on stones in the second boat pit, which included instances of the name \"Khufu\" (english.pdf, page 3).\n* The Diary of Merer, found at Wadi al-Jarf, which details the transportation of limestone blocks to the Great Pyramid (referred to by its original name, Akhet Khufu) (english.pdf, page 3).\n* Inscriptions in the chapels of mastabas and a stela of Amenhotep II near the Great Sphinx of Giza that attribute the pyramid to Khufu (english.pdf, page 3).",
+    "pages_found": [
+      "english.pdf p.2",
+      "english.pdf p.3",
+      "english.pdf p.3",
+      "english.pdf p.2",
+      "english.pdf p.3"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "Describe the final intended appearance and slope of the Great Pyramid's exterior.",
+    "answer": "At completion, the Great Pyramid was cased entirely in white limestone with precisely worked blocks placed in horizontal layers and fitted together with mortar (english.pdf, page 9). Their outward faces were cut at a slope and smoothed to a high degree, creating four uniform surfaces angled at 51°50'40\", which corresponds to a seked of 5 1/2 palms (english.pdf, page 9).",
+    "pages_found": [
+      "english.pdf p.9",
+      "english.pdf p.9",
+      "english.pdf p.8",
+      "english.pdf p.8",
+      "english.pdf p.1"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "How many blocks were used to build the Great Pyramid?",
+    "answer": "The Great Pyramid was built using an estimated 2.3 million blocks (english.pdf, page 1; english.pdf, page 7).",
+    "pages_found": [
+      "english.pdf p.7",
+      "english.pdf p.1",
+      "english.pdf p.7",
+      "english.pdf p.8",
+      "english.pdf p.8"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "Where did the granite come from?",
+    "answer": "The granite stones came from Aswan (english.pdf, page 1; english.pdf, page 7).",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.7",
+      "english.pdf p.7",
+      "english.pdf p.1",
+      "english.pdf p.7"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "Who is credited with discovering the lowest relieving chamber?",
+    "answer": "Nathaniel Davison is credited with the discovery of the lowest relieving chamber in 1763 (english.pdf, page 16).",
+    "pages_found": [
+      "english.pdf p.16",
+      "english.pdf p.16",
+      "english.pdf p.2",
+      "english.pdf p.12",
+      "english.pdf p.16"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "How many pieces of wood were inside the first boat pit?",
+    "answer": "Inside the first boat pit, there were 1,224 pieces of wood (english.pdf, page 17).",
+    "pages_found": [
+      "english.pdf p.17",
+      "english.pdf p.17",
+      "english.pdf p.3",
+      "english.pdf p.17",
+      "english.pdf p.3"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "How many labourers worked on the pyramid according to Herodotus?",
+    "answer": "According to Herodotus, gangs of 100,000 labourers worked on the building in three-month shifts (english.pdf, page 4).",
+    "pages_found": [
+      "english.pdf p.4",
+      "english.pdf p.4",
+      "english.pdf p.5",
+      "english.pdf p.5",
+      "english.pdf p.5"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "What did scientists discover above the Grand Gallery in 2017?",
+    "answer": "In 2017, scientists from the ScanPyramids project discovered a large cavity above the Grand Gallery, which they called the \"ScanPyramids Big Void\" (english.pdf, page 14).",
+    "pages_found": [
+      "english.pdf p.14",
+      "english.pdf p.14",
+      "english.pdf p.13",
+      "english.pdf p.14",
+      "english.pdf p.16"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "How do tourists enter the Great Pyramid today?",
+    "answer": "Today tourists enter the Great Pyramid via the Robbers' Tunnel (english.pdf, page 11).",
+    "pages_found": [
+      "english.pdf p.11",
+      "english.pdf p.10",
+      "english.pdf p.10",
+      "english.pdf p.10",
+      "english.pdf p.10"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "How long is the Grand Gallery?",
+    "answer": "The Grand Gallery is 46.68 metres (153.1 ft) long (english.pdf, page 13).",
+    "pages_found": [
+      "english.pdf p.13",
+      "english.pdf p.14",
+      "english.pdf p.13",
+      "english.pdf p.14",
+      "english.pdf p.14"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "normal",
+    "question": "Who made the first precise measurements of the pyramid?",
+    "answer": "The first precise measurements of the pyramid were made by Egyptologist Flinders Petrie in 1880–1882 (english.pdf, page 8).",
+    "pages_found": [
+      "english.pdf p.8",
+      "english.pdf p.8",
+      "english.pdf p.8",
+      "english.pdf p.10",
+      "english.pdf p.1"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "typos",
+    "question": "how tal was the graet piramid orignaly",
+    "answer": "Originally, the Great Pyramid was 146.6 metres (481 feet) or 280 royal cubits tall (english.pdf, page 1, page 8).",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.8",
+      "english.pdf p.1",
+      "english.pdf p.10"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "typos",
+    "question": "how mny bloks were usd to bild the great pyramide",
+    "answer": "The Great Pyramid consists of an estimated 2.3 million blocks (english.pdf, page 1; english.pdf, page 7).",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.7",
+      "english.pdf p.8",
+      "english.pdf p.7",
+      "english.pdf p.8"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "typos",
+    "question": "were did the granit come frm",
+    "answer": "The granite stones were transported from Aswan, more than 900 km (560 mi) south (english.pdf, page 7).",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.7",
+      "english.pdf p.7",
+      "english.pdf p.1",
+      "english.pdf p.7"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "typos",
+    "question": "how meny laborers workd on the piramid acording to herodotos",
+    "answer": "According to Herodotus, gangs of 100,000 labourers worked on the building in three-month shifts (english.pdf, page 4).",
+    "pages_found": [
+      "english.pdf p.5",
+      "english.pdf p.4",
+      "english.pdf p.4",
+      "english.pdf p.8",
+      "english.pdf p.8"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "typos",
+    "question": "how do turists entr the great pyrmid tody",
+    "answer": "Today, tourists enter the Great Pyramid via the Robbers' Tunnel (english.pdf, page 11).",
+    "pages_found": [
+      "english.pdf p.11",
+      "english.pdf p.10",
+      "english.pdf p.10",
+      "english.pdf p.10",
+      "english.pdf p.14"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "typos",
+    "question": "who mad the frist precise mesurments of the pyramid",
+    "answer": "The first precise measurements of the pyramid were made by Egyptologist Flinders Petrie in 1880–1882 (english.pdf, page 8).",
+    "pages_found": [
+      "english.pdf p.8",
+      "english.pdf p.8",
+      "english.pdf p.8",
+      "english.pdf p.10",
+      "english.pdf p.1"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "arabic",
+    "question": "كم كان ارتفاع الهرم الأكبر في الأصل؟",
+    "answer": "كان ارتفاع الهرم الأكبر في الأصل 146.6 متراً (481 أفت)، أو ما يعادل 280 ذراعاً ملكياً. (english.pdf, الصفحة 1؛ english.pdf, الصفحة 8)",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.8",
+      "english.pdf p.1",
+      "english.pdf p.10"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "arabic",
+    "question": "كم عدد الأحجار المستخدمة في بناء الهرم الأكبر؟",
+    "answer": "يستخدم الهرم الأكبر حوالي 2.3 مليون حجر (english.pdf, page 1; english.pdf, page 7).",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.7",
+      "english.pdf p.7",
+      "english.pdf p.8",
+      "english.pdf p.1"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "arabic",
+    "question": "من أين جاء حجر الجرانيت؟",
+    "answer": "جاء حجر الجرانيت من أسوان (english.pdf, page 1).",
+    "pages_found": [
+      "english.pdf p.7",
+      "english.pdf p.1",
+      "english.pdf p.7",
+      "english.pdf p.7",
+      "english.pdf p.1"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "arabic",
+    "question": "كم قطعة خشب وجدت في حفرة المركب الأولى؟",
+    "answer": "وجد 1,224 قطعة خشب داخل حفرة المركب الأولى (english.pdf, page 17).",
+    "pages_found": [
+      "english.pdf p.17",
+      "english.pdf p.17",
+      "english.pdf p.13",
+      "english.pdf p.3",
+      "english.pdf p.4"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "arabic",
+    "question": "كم عدد العمال الذين بنوا الهرم حسب هيرودوت؟",
+    "answer": "حسب هيرودوت، عمل في بناء الهرم فرق مكونة من 100,000 عامل في نوبات عمل مدتها ثلاثة أشهر، واستغرق البناء 20 عاماً. (english.pdf, page 4)",
+    "pages_found": [
+      "english.pdf p.4",
+      "english.pdf p.4",
+      "english.pdf p.5",
+      "english.pdf p.8",
+      "english.pdf p.7"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "arabic",
+    "question": "ما هو طول البهو الكبير داخل الهرم؟",
+    "answer": "يبلغ طول البهو الكبير (Grand Gallery) 46.68 متراً (153.1 قدماً) (english.pdf، الصفحة 13).",
+    "pages_found": [
+      "english.pdf p.13",
+      "english.pdf p.14",
+      "english.pdf p.13",
+      "english.pdf p.14",
+      "english.pdf p.10"
+    ],
+    "page_ok": true,
+    "answer_ok": true
+  },
+  {
+    "kind": "not in pdf",
+    "question": "Who won the World Cup in 2022?",
+    "answer": "I could not find the answer in the documents.",
+    "pages_found": [
+      "english.pdf p.2",
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.1"
+    ],
+    "page_ok": null,
+    "answer_ok": true
+  },
+  {
+    "kind": "not in pdf",
+    "question": "How much is a ticket to enter the Great Pyramid?",
+    "answer": "I could not find the answer in the documents.",
+    "pages_found": [
+      "english.pdf p.11",
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.10",
+      "english.pdf p.10"
+    ],
+    "page_ok": null,
+    "answer_ok": true
+  },
+  {
+    "kind": "not in pdf",
+    "question": "How many tourists visit the pyramid every year?",
+    "answer": "I could not find the number of tourists who visit the pyramid every year in the documents.",
+    "pages_found": [
+      "english.pdf p.11",
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.10"
+    ],
+    "page_ok": null,
+    "answer_ok": true
+  },
+  {
+    "kind": "not in pdf",
+    "question": "How tall is the Eiffel Tower?",
+    "answer": "I could not find the answer to how tall the Eiffel Tower is in the documents.",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.2",
+      "english.pdf p.8",
+      "english.pdf p.1"
+    ],
+    "page_ok": null,
+    "answer_ok": true
+  },
+  {
+    "kind": "not in pdf",
+    "question": "What is the height of the Pyramid of Khafre?",
+    "answer": "I could not find the height of the Pyramid of Khafre in the documents.",
+    "pages_found": [
+      "english.pdf p.1",
+      "english.pdf p.1",
+      "english.pdf p.2",
+      "english.pdf p.5",
+      "english.pdf p.18"
+    ],
+    "page_ok": null,
+    "answer_ok": true
+  },
+  {
+    "kind": "not in pdf",
+    "question": "Who broke the nose of the Sphinx?",
+    "answer": "I could not find the answer in the documents.",
+    "pages_found": [
+      "english.pdf p.3",
+      "english.pdf p.11",
+      "english.pdf p.14",
+      "english.pdf p.12",
+      "english.pdf p.3"
+    ],
+    "page_ok": null,
+    "answer_ok": true
+  }
+]
