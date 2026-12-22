@@ -3,3 +3,4 @@ pypdfium2
 python-dotenv
 numpy
 chromadb
+gradio
