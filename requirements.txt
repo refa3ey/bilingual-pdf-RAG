@@ -1,3 +1,5 @@
 google-genai
 pypdfium2
 python-dotenv
+numpy
+chromadb
