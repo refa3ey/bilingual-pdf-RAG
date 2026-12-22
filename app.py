@@ -1,3 +1,4 @@
+import re
 import uuid
 from pathlib import Path
 
@@ -7,23 +8,63 @@ import pypdfium2 as pdfium
 from google.genai import errors
 
 from answerer import answer
-from vector_store import add_pdf, open_collection
+from vector_store import add_pdf, collection, open_collection
 
 MAX_PAGES = 60  # keeps the demo inside Gemini's free limit
-memory = chromadb.EphemeralClient()  # the search data lives in memory, not in chroma_db
+SAMPLE = "sample"  # the pyramid PDFs that are already in the chroma_db folder
+memory = chromadb.EphemeralClient()  # uploads: the search data lives in memory
+BUSY = "Gemini's free limit was reached. Wait a minute, then ask again."
 
-BUSY = "Gemini's free limit was reached. Please wait a minute and try again."
-CSS = """
-#intro p, #chat p, #chat li, #question textarea, #passages p {
-    unicode-bidi: plaintext; text-align: start;   /* Arabic goes right to left */
-}
+EXAMPLES = [
+    "How did they move the heavy stones?",
+    "كم كان ارتفاع الهرم الأكبر في الأصل؟",
+    "who bilt the graet piramid",
+    "Who won the World Cup in 2022?",
+]
+
+TOP = """
+<div class="top">
+  <div class="brand">
+    <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true">
+      <path d="M2 2h18l8 8v22H2z" fill="#f6f1e3"/><path d="M20 2v8h8z" fill="#cfc7ae"/>
+      <rect x="6" y="15" width="18" height="6" fill="#ffd54a"/>
+      <path d="M6 26h13" stroke="#8d8873" stroke-width="2"/>
+    </svg>
+    <span>Safha</span><span lang="ar">صفحة</span>
+  </div>
+  <a href="https://github.com/refa3ey/bilingual-pdf-RAG" target="_blank">See the code</a>
+</div>
+<div class="hero">
+  <div>
+    <h1>Ask your PDF.<br>Get the page.</h1>
+    <p class="lead">Upload your lecture notes or a report and ask in English or Arabic.
+    Every answer shows the page it came from, so you can check it.</p>
+    <p class="lead" lang="ar">ارفع ملفك واسأل بالعربية أو الإنجليزية، وستعرف رقم الصفحة مع كل إجابة.</p>
+  </div>
+  <div class="demo">
+    <div class="asked" lang="ar" dir="rtl">كم كان ارتفاع الهرم؟</div>
+    <div class="sheet">
+      <p>It was built over a period of about 26 years.
+      <span class="hit">Initially standing at 146.6 metres,</span> the Great Pyramid was the
+      world's tallest human-made structure for more than 3,700 years.</p>
+      <p class="number"><span>1</span></p>
+    </div>
+  </div>
+</div>
+"""
+
+BOTTOM = """
+<div class="made">Built by Bilal Alrifaee. Need something like this for your own documents?
+<a href="mailto:refa3y.work@gmail.com">Email me</a>.<br>
+Your text is sent to Google Gemini to find answers, so don't upload private files.
+Sample text: Wikipedia, CC BY-SA.</div>
 """
 
 
 def read_files(paths, progress=gr.Progress()):
     """Runs when the user uploads PDFs. Each upload gets its own private collection."""
     if not paths:
-        return None, "Upload a PDF to start."
+        return None, "PDF files with text you can select, up to 60 pages each."
     name = f"upload-{uuid.uuid4().hex}"
     target = open_collection(memory, name)
     lines = []
@@ -32,73 +73,92 @@ def read_files(paths, progress=gr.Progress()):
         try:
             pages = len(pdfium.PdfDocument(path))
             if pages > MAX_PAGES:
-                lines.append(f"❌ **{file_name}** has {pages} pages. The limit is {MAX_PAGES}.")
+                lines.append(f"**{file_name}** has {pages} pages. The limit is {MAX_PAGES}.")
                 continue
             chunks = add_pdf(path, target, progress)
         except pdfium.PdfiumError:
-            lines.append(f"❌ **{file_name}** could not be opened. Is it locked or damaged?")
+            lines.append(f"**{file_name}** can't be opened. Check that it isn't locked or damaged.")
             continue
         except errors.APIError:
-            lines.append(f"❌ **{file_name}**: {BUSY}")
+            lines.append(f"**{file_name}** wasn't read. {BUSY}")
             continue
         if chunks:
-            lines.append(f"✅ **{file_name}**: {pages} pages ready")
+            lines.append(f"**{file_name}** is ready, {pages} pages.")
         else:
-            lines.append(f"❌ **{file_name}** has no text. It may be a scanned picture.")
+            lines.append(f"**{file_name}** has no text to read. It may be a scan.")
     if target.count() == 0:
         return None, "\n\n".join(lines)
-    return name, "\n\n".join(lines) + "\n\nAsk your question."
+    return name, "\n\n".join(lines)
+
+
+def highlight_pages(text):
+    """Mark page references like (notes.pdf, page 3) with the highlighter."""
+    return re.sub(r"\(([^()]*\.pdf[^()]*)\)", r"<mark>\1</mark>", text)
 
 
 def reply(question, history, name):
-    """Runs when the user sends a question."""
+    """Runs when the user sends a question. Shows it at once, then the answer."""
     question = question.strip()
     if not question:
-        return "", history, ""
-    passages = ""
+        yield "", history, ""
+        return
+    history = history + [{"role": "user", "content": question}]
     if name is None:
-        text = "Please upload a PDF first."
-    else:
-        try:
-            text, chunks = answer(question, target=open_collection(memory, name))
-            passages = "\n\n---\n\n".join(
-                f"**{c['source']}, page {c['page']}**\n\n{c['text']}" for c in chunks
-            )
-        except errors.APIError:
-            text = BUSY
-    history = history + [
-        {"role": "user", "content": question},
-        {"role": "assistant", "content": text},
-    ]
-    return "", history, passages
+        text = "Upload a PDF first, or click one of the sample questions."
+        yield "", history + [{"role": "assistant", "content": text}], ""
+        return
+
+    yield "", history + [{"role": "assistant", "content": "Looking through the pages..."}], ""
+    passages = ""
+    try:
+        target = collection if name == SAMPLE else open_collection(memory, name)
+        text, chunks = answer(question, target=target)
+        text = highlight_pages(text)
+        passages = "\n\n---\n\n".join(
+            f"**{c['source']}, page {c['page']}**\n\n{c['text']}" for c in chunks
+        )
+    except errors.APIError:
+        text = BUSY
+    yield "", history + [{"role": "assistant", "content": text}], passages
 
 
-with gr.Blocks(title="Bilingual PDF Chat") as app:
-    collection_name = gr.State(None)
-    gr.Markdown(
-        "# Chat with your PDFs\n"
-        "Ask in English or Arabic. Every answer names the page it came from.\n\n"
-        "اسأل بالعربية أو الإنجليزية، وكل إجابة تذكر رقم الصفحة.",
-        elem_id="intro",
-    )
+with gr.Blocks(title="Safha: ask your PDF") as app:
+    source = gr.State(None)  # which collection this visitor is asking
+    gr.HTML(TOP)
+
+    gr.Markdown("Try it now with a sample about the Great Pyramid", elem_id="try-title")
+    with gr.Row(elem_id="examples"):
+        buttons = [gr.Button(text, elem_classes="example", min_width=220) for text in EXAMPLES]
+
     with gr.Row():
-        with gr.Column(scale=1):
-            files = gr.File(label="Your PDFs", file_types=[".pdf"], file_count="multiple")
-            status = gr.Markdown("Upload a PDF to start.")
-        with gr.Column(scale=2):
-            chat = gr.Chatbot(label="Chat", height=460, elem_id="chat")
-            question = gr.Textbox(
-                label="Your question", placeholder="Ask something about your PDF",
-                elem_id="question", submit_btn=True,
+        with gr.Column(scale=1, min_width=280):
+            files = gr.File(
+                label="Your PDFs", file_types=[".pdf"], file_count="multiple",
+                height=210, elem_id="files",
             )
-            with gr.Accordion("Show the text it used", open=False):
+            status = gr.Markdown(
+                "PDF files with text you can select, up to 60 pages each.", elem_id="status"
+            )
+        with gr.Column(scale=2, min_width=320):
+            chat = gr.Chatbot(
+                show_label=False, height=440, elem_id="chat", buttons=[],
+                placeholder="Your answers appear here",
+            )
+            question = gr.Textbox(
+                show_label=False, placeholder="Ask about your PDF", elem_id="question",
+                submit_btn=True,
+            )
+            with gr.Accordion("Show the text behind the answer", open=False):
                 passages = gr.Markdown(elem_id="passages")
+    gr.HTML(BOTTOM)
 
-    files.change(read_files, files, [collection_name, status])
-    question.submit(reply, [question, chat, collection_name], [question, chat, passages])
+    files.change(read_files, files, [source, status])
+    question.submit(reply, [question, chat, source], [question, chat, passages])
+    for button in buttons:
+        button.click(
+            lambda text: (SAMPLE, text), button, [source, question]
+        ).then(reply, [question, chat, source], [question, chat, passages])
 
 
 if __name__ == "__main__":
-    app.launch(inbrowser=True, css=CSS, theme=gr.themes.Soft(
-        primary_hue="teal", font=[gr.themes.GoogleFont("IBM Plex Sans Arabic"), "sans-serif"],
-    ))
+    app.launch(inbrowser=True, css_paths="style.css")

@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Source+Serif+4:wght@400;600&display=swap");
+
+:root {
+  --ink: #12182b;      /* page background */
+  --panel: #1a2240;    /* cards */
+  --line: #333e68;     /* borders */
+  --text: #eef0f8;
+  --soft: #aab2d0;     /* quieter text */
+  --marker: #ffd54a;   /* the highlighter */
+  --paper: #f6f1e3;    /* the PDF page */
+}
+
+/* Tell Gradio to use our colours everywhere */
+body, gradio-app { background: var(--ink) !important; }
+.gradio-container {
+  --body-background-fill: var(--ink);
+  --background-fill-primary: var(--panel);
+  --background-fill-secondary: var(--ink);
+  --block-background-fill: var(--panel);
+  --block-border-color: var(--line);
+  --block-border-width: 1px;
+  --block-label-background-fill: transparent;
+  --block-label-border-width: 0;
+  --block-label-text-color: var(--soft);
+  --block-title-text-color: var(--soft);
+  --block-title-background-fill: transparent;
+  --block-shadow: none;
+  --border-color-primary: var(--line);
+  --body-text-color: var(--text);
+  --body-text-color-subdued: var(--soft);
+  --input-background-fill: var(--ink);
+  --input-border-color: var(--line);
+  --input-placeholder-color: #8b94b8;
+  --link-text-color: var(--marker);
+  --link-text-color-hover: var(--marker);
+  --color-accent: var(--marker);
+  --color-accent-soft: #2b3560;
+  --loader-color: var(--marker);
+  --font: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  background: var(--ink) !important;
+  color: var(--text);
+  font-family: var(--font) !important;
+  max-width: 1160px !important;
+  margin: 0 auto !important;
+}
+.gradio-container :focus-visible { outline: 2px solid var(--marker) !important; outline-offset: 2px; }
+.gradio-container .html-container { padding: 0 !important; }
+footer { display: none !important; }
+
+/* Arabic goes right to left, English left to right */
+#chat p, #chat li, #question textarea, #passages p, .hero p {
+  unicode-bidi: plaintext; text-align: start;
+}
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 600; color: var(--text); }
+.top a, .made a { color: var(--text) !important; text-decoration: underline; text-decoration-color: var(--marker); text-underline-offset: 5px; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+/* Opening section: words on the left, a real answer on the page at the right */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 36px 0 52px; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 20px; color: var(--text); }
+.hero .lead { font-size: 1.08rem; line-height: 1.7; font-weight: 300; color: var(--soft); margin: 0 0 10px; max-width: 46ch; }
+.demo { position: relative; padding-top: 34px; }
+.asked { position: absolute; top: 0; right: -6px; z-index: 1; background: #2b3560; color: var(--text); border: 1px solid #4a5690; border-radius: 14px 14px 2px 14px; padding: 12px 18px; font-size: 1.02rem; }
+.sheet { background: var(--paper); color: #2a2a33; border-radius: 3px; padding: 46px 34px 22px; font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; line-height: 1.75; transform: rotate(-1.6deg); }
+.sheet p, .sheet span { color: #2a2a33 !important; margin: 0; }
+.sheet .hit { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 82%; padding: 2px 3px; animation: mark 1s 0.5s ease-out backwards; }
+.sheet .number { text-align: center; margin-top: 18px; font-size: 0.9rem; }
+.sheet .number span { background: var(--marker); padding: 1px 9px; }
+@keyframes mark { from { background-size: 0 82%; } }
+
+/* One-click examples */
+#try-title p { font-size: 1.05rem; font-weight: 500; }
+.example { background: transparent !important; border: 1px solid var(--line) !important; color: var(--text) !important; font-weight: 400 !important; font-size: 0.95rem !important; border-radius: 10px !important; padding: 12px 16px !important; min-height: 48px; white-space: normal !important; box-shadow: none !important; }
+#examples { align-items: stretch; margin-bottom: 28px; }
+.example:hover { border-color: var(--marker) !important; background: var(--panel) !important; }
+
+/* Upload and chat */
+#chat { border-radius: 14px !important; }
+#chat .message { font-size: 1rem; line-height: 1.7; }
+#chat .user { background: #2b3560 !important; border-color: #4a5690 !important; color: var(--text) !important; }
+#chat .bot { background: transparent !important; border-color: transparent !important; color: var(--text) !important; }
+#chat mark { background: var(--marker); color: #1b1b22; padding: 1px 7px; border-radius: 2px; font-size: 0.88em; }
+#question textarea { font-size: 1.02rem; }
+#question button { background: var(--marker) !important; color: #1b1b22 !important; border-radius: 9px !important; }
+.label-wrap, .label-wrap span { color: var(--text) !important; }
+#files { border-radius: 14px !important; }
+#status p { color: var(--soft); line-height: 1.7; }
+#status strong { color: var(--text); overflow-wrap: anywhere; }
+.made { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 36px; color: var(--soft); line-height: 1.8; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 16px 0 40px; }
+  .asked { right: 4px; }
+  .sheet { padding: 42px 22px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet .hit { animation: none; } }
