@@ -1,7 +1,7 @@
 from google.genai import types
 
 from embedder import client
-from vector_store import search
+from vector_store import collection, search
 
 MODEL = "gemini-3.5-flash-lite"
 
@@ -26,9 +26,9 @@ def build_prompt(question, chunks):
     return f"SOURCES:\n{sources}\n\nQUESTION:\n{question}"
 
 
-def answer(question, k=5):
+def answer(question, k=5, target=collection):
     """Find the best chunks, then let Gemini answer from them only."""
-    chunks = search(question, k)
+    chunks = search(question, k, target)
     response = client.models.generate_content(
         model=MODEL,
         contents=build_prompt(question, chunks),
